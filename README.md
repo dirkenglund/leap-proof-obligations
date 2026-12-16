@@ -1,5 +1,14 @@
 # Lean 4 proof obligations
 
+
+## Governing Principle: Trusted Computing Base (TCB) / Proof-Carrying Code
+
+This repository (Downstream PCC Benchmark (Wilde QIT Proof Obligations over Mathlib)) applies the **Trusted Computing Base (TCB) / Proof-Carrying Code** governing principle to formal science and engineering:
+
+- **Minimal Pinned TCB:** Only Lean's kernel plus pinned, zero-`sorry`, standard-axiom (`[propext, Classical.choice, Quot.sound]`) foundational libraries (`Physlib`, `QITFoundation` / `axiomatic-world-model`, `AxQMLib`, or Mathlib as applicable) are trusted.
+- **Proof-Carrying Bundled Subtypes (Locked Foundation Bundles — Gate E2):** Derived physical and engineering quantities must be bundled inside Lean `structure`s/`Subtype`s together with their derivation proofs from the TCB (the Mathlib `specialUnitaryGroup` pattern — zero ad-hoc un-derived formula `def`s, zero dead/unconstrained value fields, zero vacuous proof fields) and indexed in `neo4j-shared` where applicable.
+- **Untrusted Search, Zero-Trust Kernel Checking:** External solvers (external solvers and LLM proving agents) sit outside the TCB; Lean's kernel independently verifies every deliverable and witness against the negotiated Work Contract (Gates B/D/E1/E2/F).
+
 Open Lean 4 formalization obligations from Wilde, *Quantum Information Theory* (2nd ed.),
 together with related tasks in analysis, atomic, molecular and optical physics, and
 quantum programming logic.
