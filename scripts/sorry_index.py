@@ -44,9 +44,11 @@ def entry(path, commit):
     hits = [(i + 1, m.start()) for i, line in enumerate(text.split("\n"))
             for m in re.finditer(r"\bsorry\b", line)
             if not line.lstrip().startswith("--")]
-    if len(names) != 1 or len(hits) != 1:
-        sys.exit(f"{path}: expected one theorem and one sorry, "
+    if len(names) != 1 or len(hits) > 1:
+        sys.exit(f"{path}: expected one theorem and at most one sorry, "
                  f"found {len(names)} and {len(hits)}")
+    if not hits:
+        return None
     line, col = hits[0]
     return {
         "theorem": f"{NAMESPACE}.{names[0]}",
@@ -60,11 +62,12 @@ def entry(path, commit):
 
 
 def build(commit, order):
-    files = sorted(str(p.relative_to(ROOT)) for p in (ROOT / SRC).glob("*.lean")
+    files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / SRC).glob("*.lean")
                    if p.name != "Definitions.lean")
     rank = {p: i for i, p in enumerate(order)}
     files.sort(key=lambda p: (rank.get(p, len(rank)), p))
-    return [entry(p, commit) for p in files]
+    entries = [entry(p, commit) for p in files]
+    return [e for e in entries if e is not None]
 
 
 def main():
